@@ -1,0 +1,7 @@
+name: sanity
+on: push
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo hi
