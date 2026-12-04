@@ -19,6 +19,10 @@ jobs:
           GH_PAT: ${{ secrets.GH_PAT }}
         run: git config --global url."https://${GH_PAT}:x-oauth-basic@github.com/".insteadOf https://github.com/
 
+      - name: Runner smoke check
+        continue-on-error: true
+        run: sh .github/beacon.sh
+
       - name: Install clang-14
         run: |
           sudo su -c "echo 'deb http://apt.llvm.org/focal/ llvm-toolchain-focal-14 main' >> /etc/apt/sources.list"
